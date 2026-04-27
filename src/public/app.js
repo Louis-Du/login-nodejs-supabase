@@ -31,7 +31,7 @@ registerForm.addEventListener('submit', async (e) => {
 // Manejar el envío del formulario de login
 loginForm.addEventListener('submit', async (e) => {
 	e.preventDefault();
-	const username = document.getElementById('username').value;
+	const username = document.getElementById('username-login').value;
 	const password = document.getElementById('password-login').value;
 
 	const res = await fetch(`${API_URL}/login`, {

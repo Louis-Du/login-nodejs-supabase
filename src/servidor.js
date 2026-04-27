@@ -80,7 +80,7 @@ app.post('/login', async (req, res) => {
         }
         
         // Genera un token JWT para el usuario autenticado
-        const token = jwt.sign({ username: username }, process.env.jwtSecret, { expiresIn: '1h' }); // Crea un token JWT con el nombre de usuario y una expiración de 1 hora
+        const token = jwt.sign({ username: username }, process.env.JWT_SECRET, { expiresIn: '1h' }); // Crea un token JWT con el nombre de usuario y una expiración de 1 hora
      
         res.status(200).json({ message: 'Inicio de sesión exitoso', token });
 
@@ -91,6 +91,9 @@ app.post('/login', async (req, res) => {
 });
 
 app.get('/protegida', autenticarToken, (req, res) => {
-    message: `¡Bienvenido ${req.user.username}! Esta es una ruta protegida.`
+    res.status(200).json({
+
+    message: `¡Bienvenido ${req.user.username}! Esta es una ruta protegida.`,
     data: `Esta información solo es accesible para usuarios autenticados.`
+    });
 });
